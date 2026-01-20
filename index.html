@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ソースルーレット</title>
+<style>
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#eee;font-family:sans-serif;overflow:hidden}
+.c{background:#fff;padding:40px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.1);text-align:center;width:400px}
+#r{font-size:22px;font-weight:700;height:50px;margin-bottom:20px;display:flex;align-items:center;justify-content:center}
+#w{position:relative;width:300px;height:300px;margin:0 auto 30px}
+#p{position:absolute;top:-10px;left:50%;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid #f52;z-index:9}
+#s{width:100%;height:100%;border-radius:50%;transition:transform 5s cubic-bezier(.1,0,.1,1)}
+.b{padding:12px 30px;border-radius:5px;border:none;font-size:16px;font-weight:700;cursor:pointer;background:#f52;color:#fff;width:100%}
+#h{position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;display:none;z-index:99;flex-direction:column;align-items:center;justify-content:center}
+.t{color:#fff;font-family:monospace;text-align:center;font-size:30px;animation:k .05s infinite;padding:20px;white-space:pre-wrap}
+@keyframes k{0%{transform:translate(2px,2px);color:red}50%{transform:translate(-2px,-2px);color:#0f0}100%{transform:translate(0,0);color:#fff}}
+</style>
+</head>
+<body>
+<div id="h"><div class="t" id="ht"></div></div>
+<div class="c">
+<div id="r">Ready</div>
+<div id="w"><div id="p"></div><svg id="s" viewBox="0 0 100 100"></svg></div>
+<button class="b" onclick="z(event)">スタート</button>
+</div>
+<script>
+const i=["お好みソース","レモン","タルタル","はちみつ","たれ","？"],
+o=["#fbb","#fdb","#ffb","#bfb","#bff","#bbf"],
+q=["意志ないの？ｗ","家畜ロボットｗ","空気読めよｗ","釣られたｗ","ラジコン人間ｗ","思考停止ｗ","指示待ち人間ｗ","存在がエラーｗ","おめでたい頭ｗ","一生搾取されろｗ","価値ゼロｗ","羞恥心ないの？ｗ","モブキャラｗ","産廃ｗ","無能の極みｗ","脳みそある？ｗ","見てて哀れｗ","センス皆無ｗ","存在が公害ｗ","期待して損したｗ","早く消えろｗ","滑稽すぎるｗ","知能低いｗ","親が泣いてるｗ","道化師ｗ","使い捨てｗ","脊髄で動くなｗ","ゴミｗｗ","一生負け犬ｗ","視界に入るなｗ","無価値ｗ","返事だけｗ","粗大ゴミｗ","退化ｗ","失敗作ｗ","人生無駄ｗ","早くリセットしろｗ","搾取対象ｗ","センス泥棒ｗ","お前の負けｗ","虚無ｗ","バカｗ","哀れｗ","カスｗ","邪魔ｗ","無意味ｗ","不快ｗ","下等生物ｗ","醜いｗ","時間の無駄ｗ","ただの部品ｗ","寄生虫ｗ","一生そこで回ってろｗ","恥を知れｗ","底辺ｗ","笑い物ｗ","顔真っ赤ｗ","期待すんなｗ","無機質ｗ","センス死んでるｗ","お前の価値1円ｗ","呼吸する無駄ｗ","存在が迷惑ｗ","一生言いなりｗ","反論してみろｗ","負け惜しみｗ","逃げ腰ｗ","無責任ｗ","センスの墓場ｗ","脳死ｗ","機械以下ｗ","粗悪品ｗ","無駄飯食いｗ","期待裏切る天才ｗ","不合格ｗ","ゴミ箱行きｗ","使い道なしｗ","センス0ｗ","存在が騒音ｗ","哀れな駒ｗ","思考の無駄ｗ","お前の席ないよｗ","救いようないｗ","恥さらしｗ","劣化品ｗ","クリックの無駄ｗ","お前が回れｗ","全否定ｗ","生きる価値ｗ","センスの欠片ｗ","絶望的ｗ","お似合いｗ","惨めｗ","思考回路ショートｗ","一生無理ｗ","お前の負け確ｗ","センス迷子ｗ","存在が罪ｗ","早く現実見ろｗ","地獄へ落ちろｗ"];
+let r=0,f=0,v=[...i],sh=[];const svg=document.getElementById('s'),res=document.getElementById('r');
+function d(){svg.innerHTML='';const l=360/v.length;v.forEach((t,x)=>{const a=x*l-90,e=(x+1)*l-90,x1=50+50*Math.cos(Math.PI*a/180),y1=50+50*Math.sin(Math.PI*a/180),x2=50+50*Math.cos(Math.PI*e/180),y2=50+50*Math.sin(Math.PI*e/180),p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",`M 50 50 L ${x1} ${y1} A 50 50 0 0 1 ${x2} ${y2} Z`);p.setAttribute("fill",o[x%6]);p.setAttribute("stroke","#fff");svg.appendChild(p);const g=a+l/2,tx=50+32*Math.cos(Math.PI*g/180),ty=50+32*Math.sin(Math.PI*g/180),te=document.createElementNS("http://www.w3.org/2000/svg","text");te.setAttribute("x",tx);te.setAttribute("y",ty);te.setAttribute("font-size","4.5");te.setAttribute("font-weight","bold");te.setAttribute("text-anchor","middle");te.setAttribute("dominant-baseline","central");te.setAttribute("transform",`rotate(${g+90},${tx},${ty})`);te.textContent=t==="？"?"？":t;svg.appendChild(te)})}
+function s(m){if(f||!v.length)return;f=1;res.innerText="...";const l=360/v.length;let t=Math.floor(Math.random()*v.length);if(m==='o')t=v.indexOf("お好みソース");if(m==='s')t=v.indexOf("？");if(t<0)t=0;r+=2520+(360-(t*l+l/2))-(r%360);svg.style.transition='transform 5s cubic-bezier(.1,0,.1,1)';svg.style.transform=`rotate(${r}deg)`;setTimeout(()=>{f=0;const w=v[t];res.innerText=w==="？"?"お好きなソース":w;setTimeout(()=>{v.splice(t,1);if(v.length){d();r%=360;svg.style.transition='none';svg.style.transform=`rotate(${r}deg)`}},2000)},5000)}
+function z(e){if(e.shiftKey)s('o');else if(e.ctrlKey||e.metaKey)s('s');else s()}
+function hx(){if(!sh.length)sh=[...q].sort(()=>Math.random()-.5);document.getElementById('ht').innerText=sh.pop();const o=document.getElementById('h');o.style.display='flex';setTimeout(()=>o.style.display='none',3000)}
+window.onkeydown=(e)=>{if(e.code==='Enter'){e.preventDefault();hx()}else if(e.code==='Space'){e.preventDefault();if(e.shiftKey)s('o');else if(e.ctrlKey||e.metaKey)s('s');else s()}};
+d();
+</script>
+</body>
+</html>
